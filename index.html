@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quem é esse Pokémon?</title>
+    <script src="index.js" defer type="module"></script>
+    <style>
+        #img-pokemon {
+            transition: filter 0.3s ease;
+        }
+
+        .silhueta {
+            filter: brightness(0);
+        }
+    </style>
+</head>
+<body>
+    <h1>Quem é esse Pokémon?</h1>
+    <img id="img-pokemon" class="silhueta" src="" alt="Pokémon Misterioso" width="500px">
+    <br>
+    <input id="nome" type="text" placeholder="Essa silhueta é de que Pokémon?"><button id="botao-verificar">OK</button>
+    <br>
+    <output id="resultado"></output>
+    <button id="botao-outro" hidden>🎲</button>
+</body>
+</html>
