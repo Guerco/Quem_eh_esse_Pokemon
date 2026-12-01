@@ -83,6 +83,7 @@ const iniciar = async (e) => {
     divJogo.hidden = false
 
     carregandoPokemon = false
+    inputNome.focus()
 }
 
 botaoIniciar.addEventListener("click", iniciar)
@@ -120,6 +121,7 @@ formResposta.addEventListener("submit", async (e) => {
     formResposta.querySelector('fieldset').disabled = true
 
     verificar()
+    document.getElementById('botao-proximo').focus()
 })
 
 // Próximo
@@ -144,6 +146,7 @@ const proximo = async () => {
     atualizarInfo()
 
     carregandoPokemon = false
+    inputNome.focus()
 }
 
 formProximo.addEventListener("submit", async (e) => {
