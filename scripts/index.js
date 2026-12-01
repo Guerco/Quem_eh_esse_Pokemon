@@ -186,6 +186,8 @@ function selecionarModoJogo (e) {
     divJogo.hidden = true
     botaoIniciar.hidden = true
     divResultado.hidden = true
+    formResposta.querySelector('fieldset').disabled = false
+    formProximo.hidden = true
     
     const alvo = e.target
     
