@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quem é esse Pokémon?</title>
     <link rel="icon" href="./img/favicon.png">
-    <script src="./scrpits/index.js" defer type="module"></script>
+    <script src="./scripts/index.js" defer type="module"></script>
     <style>
         #img-pokemon {
             transition: filter 0.3s ease;
@@ -24,20 +24,57 @@
             min-width: 25px;
             text-align: center;
         }
+
+        #modo-jogo > li > ul {
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
     </style>
 </head>
 
 <body>
     <!-- <h1>Quem é esse Pokémon?</h1> -->
     <img src="./img/logo.png" alt="Quem é esse Pokémon?" width="400px"> <br>
-    <button id="botao-iniciar">Iniciar</button>
+    
+    <nav>
+        <p>Selecione o modo</p>
+
+        <ul id="modo-jogo">
+            <li>
+                <a href="#" data-filtro-tipo="todos">Todos</a>
+            </li>
+            <li>
+                Geração
+                <ul>
+                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="1">1</a></li>
+                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="2">2</a></li>
+                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="3">3</a></li>
+                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="4">4</a></li>
+                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="5">5</a></li>
+                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="6">6</a></li>
+                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="7">7</a></li>
+                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="8">8</a></li>
+                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="9">9</a></li>
+                </ul>
+            </li>
+        </ul>
+        </nav>
+
+    <button id="botao-iniciar" hidden>Iniciar</button>
+
+
     <div id="jogo" hidden>
+        <h2 id="titulo-jogo">Adivinhe o Pokémon</h2>
         <section id="info-jogo">
             <p>Rodada <output id="info-rodada" class="info-numerica">1</output> de <output id="total-rodadas">5</output></p>
             <p>Pontuação: <output id="info-pontuacao" class="info-numerica">0</output></p>
         </section>
 
-        <img id="img-pokemon" class="silhueta" src="" alt="Pokémon Misterioso" width="500px">
+        <img id="img-pokemon" class="silhueta" src="" alt="Pokémon Misterioso" width="300px">
 
         <form id="form-resposta">
             <fieldset>
@@ -65,8 +102,8 @@
     </div>
     <div id="resultado-final" hidden>
         <h2>Fim de Jogo</h2>
-        <p>Pontuação Final: <output id="info-pontuacao-final" class="info-numerica">0</output></p>
-        <p>Sua melhor pontuação: <output id="info-melhor-pontuacao" class="info-numerica">0</output></p>
+        <p>Pontuação Final: <output id="info-pontuacao-final" class="info-numerica">0</output> de <output id="info-pontuacao-maxima">0</output> </p>
+        <p>Sua melhor pontuação no modo: <output id="info-melhor-pontuacao" class="info-numerica">0</output></p>
         <p id="nova-melhor-pontuacao" hidden>Nova melhor pontuação! ⭐</p>
         <button id="botao-reiniciar">Jogar Novamente</button>
     </div>

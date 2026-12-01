@@ -1,26 +1,33 @@
-import { LISTA_NOMES, buscarPokemonAleatorio } from './api.js'
+
+import { buscarPokemonAleatorio } from './api.js'
+
 const datalistNomes = document.getElementById('datalist-nomes')
 
-datalistNomes.append(
-    ...LISTA_NOMES.map(nome => new Option(nome))
-)
-
-const NUM_RODADAS = 3
+const NUM_RODADAS = 10
 const PONTUACAO_ACERTO = 50
 
 let pokemon
 const imgPokemon = document.getElementById('img-pokemon')
 let rodada, pontuacao
 
-// Auxiliares 
+let filtro = null
+
+// Auxiliares
 
 async function carregarPokemonAleatorio() {
-    pokemon = await buscarPokemonAleatorio();
+    const resultado = await buscarPokemonAleatorio(filtro)
+
+    pokemon = resultado.pokemon
+
+    datalistNomes.replaceChildren(
+        ...resultado.listaNomes.map(nome => new Option(nome))
+    )
 
     imgPokemon.src = pokemon.sprites.front_default
 }
 
 document.getElementById("total-rodadas").value = NUM_RODADAS
+
 const infoRodada = document.getElementById("info-rodada")
 const infoPontuacao = document.getElementById("info-pontuacao")
 
@@ -31,19 +38,28 @@ function atualizarInfo() {
 
 const infoPontuacaoFinal = document.getElementById("info-pontuacao-final")
 const infoMelhorPontuacao = document.getElementById("info-melhor-pontuacao")
+const infoPontuacaoMaxima = document.getElementById("info-pontuacao-maxima")
 let novaMelhorPontuacao
 
 function atualizarResultadoFinal() {
-    const melhorPontuacaoAtual = Number(localStorage.getItem("melhorPontuacao")) || 0
+    const tipoFiltro = filtro?.tipo ?? 'todos'
+    const valorFiltro = filtro?.valor ?? ''
 
-    console.log(melhorPontuacaoAtual)
+    const capitalizar = texto =>
+        texto.charAt(0).toUpperCase() + texto.slice(1)
+
+    const chavePontuacao = `melhorPontuacao${capitalizar(tipoFiltro)}${capitalizar(valorFiltro)}`
+
+    const melhorPontuacaoAtual = Number(localStorage.getItem(chavePontuacao)) || 0
+
     novaMelhorPontuacao = pontuacao > melhorPontuacaoAtual
     const melhorPontuacao = Math.max(pontuacao, melhorPontuacaoAtual)
 
+    infoPontuacaoMaxima.value = NUM_RODADAS * PONTUACAO_ACERTO
     infoPontuacaoFinal.value = pontuacao
     infoMelhorPontuacao.value = melhorPontuacao
 
-    localStorage.setItem("melhorPontuacao", melhorPontuacao)
+    localStorage.setItem(chavePontuacao, melhorPontuacao)
 }
 
 // Jogo
@@ -60,13 +76,12 @@ const iniciar = async (e) => {
     await carregarPokemonAleatorio()
 
     imgPokemon.classList.add('silhueta')
-    botaoIniciar.hidden = true;
-    divResultado.hidden = true;
-    divJogo.hidden = false;
-} 
+    botaoIniciar.hidden = true
+    divResultado.hidden = true
+    divJogo.hidden = false
+}
+
 botaoIniciar.addEventListener("click", iniciar)
-
-
 
 // Verificação
 
@@ -81,24 +96,24 @@ const verificar = () => {
 
     const acertou = nomeDigitado == nomePokemon
 
-    if (acertou) pontuacao += PONTUACAO_ACERTO 
-    // console.log(pontuacao)
+    if (acertou) pontuacao += PONTUACAO_ACERTO
 
     inputNome.value = ""
+
     outResultado.innerText = acertou
         ? 'Parabéns, você acertou!'
         : ('Você errou, é ' + nomePokemon + '.')
+
     imgPokemon.classList.remove('silhueta')
     formProximo.hidden = false
 }
+
 formResposta.addEventListener("submit", async (e) => {
     e.preventDefault()
     formResposta.querySelector('fieldset').disabled = true
 
     verificar()
-});
-
-
+})
 
 // Próximo
 
@@ -106,26 +121,25 @@ const proximo = async () => {
     outResultado.innerText = ''
     formProximo.hidden = true
 
-    
     rodada++
-    
+
     if (rodada > NUM_RODADAS) {
         finalizar()
         return
     }
 
     imgPokemon.classList.add('silhueta')
+
     await carregarPokemonAleatorio()
     atualizarInfo()
 }
+
 formProximo.addEventListener("submit", async (e) => {
     e.preventDefault()
     formResposta.querySelector('fieldset').disabled = false
 
     proximo()
-});
-
-
+})
 
 // Finalizar
 
@@ -133,13 +147,49 @@ const botaoReiniciar = document.getElementById("botao-reiniciar")
 const avisoNovaMelhorPontuacao = document.getElementById("nova-melhor-pontuacao")
 
 function finalizar() {
-    console.log('teste')
-    
-    divResultado.hidden = false;
-    divJogo.hidden = true;
+    divResultado.hidden = false
+    divJogo.hidden = true
 
     atualizarResultadoFinal()
 
     avisoNovaMelhorPontuacao.hidden = !novaMelhorPontuacao
 }
+
 botaoReiniciar.addEventListener("click", iniciar)
+
+
+
+// Seleciona o modo de jogo
+
+const listaModoJogo = document.getElementById("modo-jogo")
+const tituloJogo = document.getElementById("titulo-jogo")
+
+function selecionarModoJogo (e) {
+    divJogo.hidden = true
+    botaoIniciar.hidden = true
+    
+    const alvo = e.target
+    
+    if (alvo.tagName == 'A') {
+        const tipoFiltro = alvo.dataset.filtroTipo
+
+        if (tipoFiltro !== 'todos') {
+            if (tipoFiltro == 'geracao') {
+                tituloJogo.innerText = `Adivinhe o Pokémon da Geração ${alvo.dataset.filtroValor}`
+            }
+            
+            filtro = {
+                tipo: tipoFiltro,
+                valor: alvo.dataset.filtroValor
+            }
+        } else {
+            tituloJogo.innerText = 'Adivinhe o Pokémon'
+            filtro = null
+        }
+    }
+
+    // console.log(filtro)
+
+    botaoIniciar.hidden = false
+}
+listaModoJogo.addEventListener("click", selecionarModoJogo)
