@@ -9,11 +9,13 @@
     <script src="./scripts/index.js" defer type="module"></script>
     <style>
         #img-pokemon {
+            filter: brightness(1);
             transition: filter 0.3s ease;
         }
 
-        .silhueta {
+        #img-pokemon.silhueta {
             filter: brightness(0);
+            transition-duration: 0.1s;
         }
 
         .info-numerica {

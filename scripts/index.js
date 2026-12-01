@@ -1,4 +1,3 @@
-
 import { buscarPokemonAleatorio } from './api.js'
 
 const datalistNomes = document.getElementById('datalist-nomes')
@@ -11,6 +10,7 @@ const imgPokemon = document.getElementById('img-pokemon')
 let rodada, pontuacao
 
 let filtro = null
+let carregandoPokemon = false
 
 // Auxiliares
 
@@ -69,6 +69,8 @@ const divResultado = document.getElementById("resultado-final")
 const botaoIniciar = document.getElementById("botao-iniciar")
 
 const iniciar = async (e) => {
+    carregandoPokemon = true
+
     pontuacao = 0
     rodada = 1
     atualizarInfo()
@@ -79,6 +81,8 @@ const iniciar = async (e) => {
     botaoIniciar.hidden = true
     divResultado.hidden = true
     divJogo.hidden = false
+
+    carregandoPokemon = false
 }
 
 botaoIniciar.addEventListener("click", iniciar)
@@ -110,6 +114,9 @@ const verificar = () => {
 
 formResposta.addEventListener("submit", async (e) => {
     e.preventDefault()
+
+    if (carregandoPokemon) return
+
     formResposta.querySelector('fieldset').disabled = true
 
     verificar()
@@ -118,6 +125,8 @@ formResposta.addEventListener("submit", async (e) => {
 // Próximo
 
 const proximo = async () => {
+    carregandoPokemon = true
+
     outResultado.innerText = ''
     formProximo.hidden = true
 
@@ -125,6 +134,7 @@ const proximo = async () => {
 
     if (rodada > NUM_RODADAS) {
         finalizar()
+        carregandoPokemon = false
         return
     }
 
@@ -132,10 +142,15 @@ const proximo = async () => {
 
     await carregarPokemonAleatorio()
     atualizarInfo()
+
+    carregandoPokemon = false
 }
 
 formProximo.addEventListener("submit", async (e) => {
     e.preventDefault()
+
+    if (carregandoPokemon) return
+
     formResposta.querySelector('fieldset').disabled = false
 
     proximo()
@@ -167,6 +182,7 @@ const tituloJogo = document.getElementById("titulo-jogo")
 function selecionarModoJogo (e) {
     divJogo.hidden = true
     botaoIniciar.hidden = true
+    divResultado.hidden = true
     
     const alvo = e.target
     
