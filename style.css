@@ -703,3 +703,40 @@ footer {
 @media (max-aspect-ratio: 1/1) and (max-height: 640px) {
     #botao-iniciar { height: 68vh; gap: 3vh; }
 }
+
+/* ---------- Celular: layout limpo (Pokédex grande com rodada e pontuação dentro) ---------- */
+@media (max-aspect-ratio: 1/1) {
+    /* Sem moldura: o painel escuro preenche tudo */
+    .main-sombra { width: 96vw; height: 84vh; }
+    main::before { inset: 0; }
+
+    /* Sem título; a coluna não pode crescer além do painel (minmax(0, 1fr)) */
+    #titulo-jogo { display: none; }
+    #jogo {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto auto;
+        grid-template-areas: "dex" "resp" "prox";
+        padding: 2vh 3vw 1.8vh;
+    }
+
+    /* Rodada e pontuação ficam sobre a Pokédex, na parte de cima */
+    #info-jogo {
+        grid-area: dex;
+        align-self: start;
+        position: relative;
+        z-index: 5;
+        min-width: 0;
+        margin: 2.2vh 3vw 0;
+    }
+
+    /* Círculo escuro menor, para aparecer o vermelho nos cantos */
+    .pokedex::before { width: 112%; }
+
+    /* LEDs descem para a parte de baixo, liberando o topo para os cartões */
+    .pokedex .led { top: auto; bottom: 2.4vh; }
+}
+
+/* Cartões informativos (rodada, pontuação, resultado) não são clicáveis: sem hover */
+p.botao-ui { cursor: default; }
+p.botao-ui:hover { --cor: var(--borda); }
+p.botao-ui:hover::before { background: linear-gradient(115deg, #212121 60%, #444 60%); }
