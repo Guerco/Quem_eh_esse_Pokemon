@@ -455,3 +455,236 @@ footer {
     color: #8b8b8b;
     box-shadow: 0 -5px 12px rgba(0, 0, 0, 0.7);
 }
+
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+
+/* ---------- Celular e tablet em pé (tela mais alta que larga) ---------- */
+@media (max-aspect-ratio: 1/1) {
+    :root {
+        --chanfro: polygon(0 0, calc(100% - 3vh) 0, 100% 3vh, 100% 100%, 3vh 100%, 0 calc(100% - 3vh));
+    }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    /* Header */
+    header img { height: 4.6vh; width: auto; left: 12px; }
+    #botao-menu { right: 8px; padding: 1vh 1.6vh; font-size: 4.8vh; }
+
+    /* Menu: painel maior, opções uma embaixo da outra e botões preenchendo a largura */
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2vh;
+        padding: 2.4vh 5vw 3vh;
+        max-height: 86vh;
+        overflow-y: auto;
+    }
+    nav p { font-size: 2.6vh; text-align: center; }
+    #modo-jogo { flex-direction: column; align-items: stretch; gap: 2.4vh; font-size: 2.6vh; }
+    #modo-jogo > li { flex-direction: column; align-items: stretch; gap: 1.2vh; text-align: center; }
+    #modo-jogo > li > ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4vh 3vw; }
+    #modo-jogo a { padding: 1.6vh 0; min-width: 0; font-size: 2.8vh; }
+    #modo-jogo a[data-filtro-valor] { font-size: 4vh; }
+
+    /* Painel */
+    .main-sombra { width: 94vw; height: 80vh; }
+
+    /* Tela de jogo em coluna única */
+    #jogo {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+        grid-template-areas: "titulo" "info" "dex" "resp" "prox";
+        row-gap: 1.6vh;
+        padding: 3vh 4.5vw 2.4vh;
+        align-content: stretch;
+    }
+    #titulo-jogo { font-size: 2.6vh; padding-bottom: 0.8vh; text-align: center; }
+
+    #info-jogo { gap: 3vw; }
+    #info-jogo p {
+        flex: 1 1 0;
+        min-width: 0;
+        justify-content: center;
+        gap: 1.2vw;
+        padding: 1.2vh 1.5vw;
+        font-size: 1.9vh;
+        white-space: nowrap;
+    }
+    .icone { font-size: 2.6vh; }
+    .info-numerica { min-width: 3.4vh; font-size: 2.8vh; }
+
+    /* Pokédex ocupa o espaço livre; tela e tampas passam a usar porcentagens */
+    .pokedex {
+        display: block;
+        width: 100%;
+        height: auto;
+        align-self: stretch;
+        border-radius: 3vh;
+    }
+    .pokedex::before {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 130%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+    .pokedex .led { top: 2vh; left: 3vh; }
+    .tela {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 20%;
+        bottom: 20%;
+        height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #img-pokemon { width: auto; height: 86%; max-width: 92%; object-fit: contain; }
+    .tampa-cima { top: 20%; }
+    .tampa-baixo { bottom: 20%; }
+    .pokedex.fechada .tampa { height: 30%; }
+
+    /* Resposta */
+    #form-resposta fieldset { height: 8vh; }
+    .bola { width: 4.4vh; height: 4.4vh; }
+    #botao-verificar { width: 5.6vh; height: 5.6vh; }
+    #nome-pokemon { font-size: 3vh; }
+    #nome-pokemon::placeholder { font-size: 2.2vh; }
+
+    #form-proximo { justify-content: space-between; font-size: 2.2vh; }
+    #botao-proximo { padding: 1vh 6vw; font-size: 2.8vh; }
+
+    /* Tela inicial */
+    #botao-iniciar { width: 86%; height: 16vh; gap: 2vh; font-size: 5.6vh; }
+    #botao-iniciar::before { width: 8vh; height: 8vh; }
+
+    /* Tela final */
+    #resultado-final { gap: 2vh; padding: 0 5vw; }
+    #resultado-final h2 { font-size: 4.2vh; }
+    #resultado-final p.botao-ui {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 1.4vh 3vw;
+        font-size: 2vh;
+    }
+    #nova-melhor-pontuacao { font-size: 2.4vh; }
+    #botao-reiniciar { width: 100%; height: 8vh; font-size: 2.6vh; }
+    #botao-reiniciar::before { width: 5vh; height: 5vh; }
+
+    /* Faixa de transição */
+    #faixa-transicao::after { width: 70vw; height: 70vw; }
+
+    footer { font-size: 1.8vh; }
+}
+
+/* ---------- Telas largas porém baixas (celular deitado, janelas achatadas) ---------- */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+    header { height: 12vh; }
+    header img { height: 8vh; width: auto; }
+    #botao-menu { font-size: 8vh; }
+    nav { top: 12vh; padding: 2vh 3vw; }
+    nav p, #modo-jogo { font-size: 4.4vh; }
+    #modo-jogo a { font-size: 4.4vh; }
+    #modo-jogo a[data-filtro-valor] { font-size: 6vh; }
+
+    .main-sombra { width: 90vw; height: 70vh; }
+    #jogo { padding: 3vh 3vw; row-gap: 2vh; }
+    .pokedex { width: 30vh; height: 52vh; }
+    .tela { height: 32vh; }
+    .tampa { height: 0; }
+    .tampa-cima { top: calc(50% - 16vh); }
+    .tampa-baixo { bottom: calc(50% - 16vh); }
+    .pokedex.fechada .tampa { height: 16vh; }
+    #img-pokemon { width: 26vh; }
+
+    #titulo-jogo { font-size: 5.4vh; }
+    #info-jogo p { font-size: 3.6vh; padding: 1.2vh 2vw; }
+    .icone { font-size: 5vh; }
+    .info-numerica { font-size: 5vh; }
+    #form-resposta fieldset { height: 12vh; }
+    #nome-pokemon { font-size: 5vh; }
+    #nome-pokemon::placeholder { font-size: 3.6vh; }
+    #form-proximo { font-size: 3.8vh; }
+    #botao-proximo { font-size: 4vh; }
+
+    #botao-iniciar { height: 30vh; font-size: 12vh; }
+    #botao-iniciar::before { width: 16vh; height: 16vh; }
+    #resultado-final h2 { font-size: 7vh; }
+    #resultado-final p.botao-ui { font-size: 3.8vh; }
+    #nova-melhor-pontuacao { font-size: 4vh; }
+    #botao-reiniciar { height: 12vh; font-size: 5vh; }
+    #botao-reiniciar::before { width: 8vh; height: 8vh; }
+
+    footer { height: 10vh; font-size: 3.6vh; }
+}
+
+/* ---------- Celulares pequenos: pouca largura (até ~400px) ---------- */
+@media (max-aspect-ratio: 1/1) and (max-width: 400px) {
+    header img { height: 3.8vh; left: 8px; }
+
+    .main-sombra { width: 96vw; }
+    #jogo { padding: 2.6vh 3.5vw 2.2vh; }
+    #titulo-jogo { font-size: 4.6vw; }
+
+    /* Cartões podem quebrar em duas linhas em vez de estourar a largura */
+    #info-jogo { gap: 2vw; }
+    #info-jogo p {
+        flex-wrap: wrap;
+        row-gap: 0.4vh;
+        white-space: normal;
+        padding: 1vh 1.2vw;
+        gap: 1vw;
+        font-size: 3.4vw;
+    }
+    .icone { font-size: 4.6vw; }
+    .info-numerica { min-width: 6vw; padding: 0.1vh 1vw; font-size: 5vw; }
+
+    /* Campo de nome: sem a pokébola decorativa para sobrar espaço ao texto */
+    .bola { display: none; }
+    #nome-pokemon { font-size: 5vw; }
+    #nome-pokemon::placeholder { font-size: 3.8vw; }
+
+    #form-proximo { flex-wrap: wrap; gap: 1vh 3vw; font-size: 3.8vw; }
+    #botao-proximo { padding: 0.8vh 5vw; font-size: 5vw; }
+
+    #botao-iniciar { width: 92%; gap: 3vw; font-size: 9vw; }
+    #botao-iniciar::before { width: 13vw; height: 13vw; }
+
+    #resultado-final h2 { font-size: 7vw; }
+    #resultado-final p.botao-ui { font-size: 3.8vw; }
+    #nova-melhor-pontuacao { font-size: 4.2vw; }
+    #botao-reiniciar { font-size: 5vw; }
+    #botao-reiniciar::before { width: 8vw; height: 8vw; }
+
+    nav { padding: 2vh 4vw 2.4vh; }
+    #modo-jogo a { font-size: 4.4vw; }
+    #modo-jogo a[data-filtro-valor] { font-size: 7vw; }
+}
+
+/* ---------- Celulares pequenos: pouca altura (até ~640px) ---------- */
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) {
+    :root {
+        --chanfro: polygon(0 0, calc(100% - 2.4vh) 0, 100% 2.4vh, 100% 100%, 2.4vh 100%, 0 calc(100% - 2.4vh));
+    }
+
+    header, footer { height: 6vh; }
+    nav { top: 6vh; gap: 1.2vh; padding-top: 1.6vh; }
+    #modo-jogo { gap: 1.6vh; }
+    #modo-jogo > li { gap: 0.8vh; }
+    #modo-jogo a { padding: 1vh 0; }
+
+    .main-sombra { height: 84vh; }
+    #jogo { padding: 2vh 4vw 1.8vh; row-gap: 1.2vh; }
+    #titulo-jogo { font-size: 2.4vh; }
+    .pokedex { min-height: 20vh; }
+    #form-resposta fieldset { height: 7vh; }
+    #botao-verificar { width: 5vh; height: 5vh; }
+    #botao-iniciar { height: 14vh; }
+    #resultado-final { gap: 1.4vh; }
+    #botao-reiniciar { height: 7vh; }
+}
