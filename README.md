@@ -1,4 +1,4 @@
-# ![Quem é esse Pokémon?](./src/img/logo.png)
+# ![Quem é esse Pokémon?](./img/logo.png)
 
 Versão em jogo do famoso quadro "Quem é esse Pokémon?", exibido no meio dos episódios do anime. Uma silhueta aparece na tela, e o desafio é descobrir de qual Pokémon ela é antes de a resposta ser revelada, escolhendo o modo (todos ou por geração) e tentando fazer a maior pontuação.
 
@@ -39,18 +39,17 @@ Para aprender a executar o projeto, consulte o guia completo em [Instruções de
 
 ## Estrutura de Diretórios 🗃
 
-| **📂**                                          | **Descrição**                       |
-| ----------------------------------------------- | ----------------------------------- |
-| [/doc/](./doc/)                                 | Documentação do projeto             |
-| [/doc/CHANGELOG.md](./doc/CHANGELOG.md)         | Histórico de mudanças               |
-| [/doc/instrucoes.md](./doc/instrucoes.md)       | Instruções de rodagem               |
-| [/src/](./src/)                                 | Código-fonte do jogo                |
-| [/src/index.html](./src/index.html)             | Página do jogo                      |
-| [/src/style.css](./src/style.css)               | Estilização da página               |
-| [/src/scripts/](./src/scripts/)                 | Scripts do jogo                     |
-| [/src/scripts/index.js](./src/scripts/index.js) | Lógica do jogo                      |
-| [/src/scripts/api.js](./src/scripts/api.js)     | Comunicação com a PokéAPI           |
-| [/src/img/](./src/img/)                         | Imagens e logotipo exibidos no jogo |
+| **📂**                                      | **Descrição**                       |
+| ------------------------------------------- | ----------------------------------- |
+| [/doc/](./doc/)                             | Documentação do projeto             |
+| [/doc/CHANGELOG.md](./doc/CHANGELOG.md)     | Histórico de mudanças               |
+| [/doc/instrucoes.md](./doc/instrucoes.md)   | Instruções de rodagem               |
+| [/index.html](./index.html)                 | Página do jogo                      |
+| [/style.css](./style.css)                   | Estilização da página               |
+| [/scripts/](./scripts/)                     | Scripts do jogo                     |
+| [/scripts/index.js](./scripts/index.js)     | Lógica do jogo                      |
+| [/scripts/api.js](./scripts/api.js)         | Comunicação com a PokéAPI           |
+| [/img/](./img/)                             | Imagens e logotipo exibidos no jogo |
 
 ---
 

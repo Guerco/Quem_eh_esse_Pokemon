@@ -2,6 +2,11 @@
 
 Histórico de versões de **Quem é esse Pokémon?**, seguindo o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [1.5.1]
+Refatora para comportar o GitHub Pages
+- Remove o diretório `src`, movendo seu conteúdo para a raiz do projeto;
+- Atualiza as documentações.
+
 ## [1.5.0]
 Adiciona documentação
 - Refatora diretórios;

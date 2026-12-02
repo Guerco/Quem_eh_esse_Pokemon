@@ -29,7 +29,7 @@ Não há dependências para instalar. O projeto usa apenas HTML, CSS e JavaScrip
 ## 🚀 Executando
 
 1. Abra a pasta do projeto no **VS Code**.
-2. Abra o diretório [`/src/`](../src/), clique com o **botão direito** no arquivo [`index.html`](../src/index.html) e escolha **`Open with Live Server`**.
+2. Clique com o **botão direito** no arquivo [`index.html`](../src/index.html) e escolha **`Open with Live Server`**.
 
 ![Opção Open with Live Server](./img/live_server.png)
 
