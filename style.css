@@ -4,6 +4,7 @@
     --azul: #1d5f86;
     --azul-claro: #8fb8ff;
     --pixel: "Pixelify Sans", "Courier New", monospace;
+    --numeros: "VT323", "Courier New", monospace;
     --chanfro: polygon(0 0, calc(100% - 4vh) 0, 100% 4vh, 100% 100%, 4vh 100%, 0 calc(100% - 4vh));
     --aba: polygon(0 0, 45% 0, calc(45% + 8px) 8px, 100% 8px, 100% 100%, 0 100%);
     --pokebola:
@@ -102,6 +103,12 @@ nav {
     background: linear-gradient(to bottom, #2a2a2a, #121212);
     border-bottom: 2px solid var(--borda);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+    transform-origin: top;
+    animation: menu-abre 0.22s ease-out;
+}
+@keyframes menu-abre {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
 }
 nav p { color: var(--azul-claro); font-size: 2.2vh; }
 nav ul { list-style: none; padding: 0; }
@@ -217,6 +224,28 @@ main::before {
     pointer-events: none;
 }
 
+/* Tampas: duas metades que fecham sobre a tela ao trocar de Pokémon */
+.tampa {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    z-index: 3;
+    visibility: hidden;
+    background: #c92d41;
+    transition: height 0.38s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.pokedex.animando .tampa { visibility: visible; }
+.tampa-cima {
+    top: calc(50% - 17vh);
+    box-shadow: inset 0 -0.7vh 0 #7d1220, inset 0 -1.7vh 0 rgba(0, 0, 0, 0.18);
+}
+.tampa-baixo {
+    bottom: calc(50% - 17vh);
+    box-shadow: inset 0 0.7vh 0 #7d1220, inset 0 1.7vh 0 rgba(0, 0, 0, 0.18);
+}
+.pokedex.fechada .tampa { height: 17vh; }
+
 /* Silhueta */
 #img-pokemon {
     width: 28vh;
@@ -241,6 +270,11 @@ main::before {
 }
 #info-jogo p + p, #resultado-final p.botao-ui + p.botao-ui { --ic: #f3c623; }
 .icone { color: var(--ic); font-size: 3.4vh; text-shadow: 0 0 1vh var(--ic); }
+.info-numerica, #modo-jogo a[data-filtro-valor] {
+    font-family: var(--numeros);
+    font-size: 3.4vh;
+    line-height: 1;
+}
 .info-numerica {
     display: inline-block;
     min-width: 4.4vh;
@@ -373,6 +407,38 @@ main::before {
 @keyframes balancar {
     from { transform: rotate(-18deg); }
     to { transform: rotate(18deg); }
+}
+
+/* ---------- Faixa de transição ---------- */
+#faixa-transicao {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -50%;
+    width: 200%;
+    z-index: 10;
+    display: none;
+    pointer-events: none;
+    background: #000;
+    clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
+}
+#faixa-transicao.ativa { display: block; animation: faixa 0.9s ease-in-out forwards; }
+#faixa-transicao::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 38vh;
+    height: 38vh;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #2b2b2b 0 17%, #000 17% 30%, transparent 30%),
+        linear-gradient(#2b2b2b 0 44%, #000 44% 56%, #2b2b2b 56%);
+}
+@keyframes faixa {
+    from { transform: translateX(-75%); }
+    to { transform: translateX(75%); }
 }
 
 /* ---------- Rodapé ---------- */

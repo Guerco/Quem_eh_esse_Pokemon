@@ -75,6 +75,45 @@ function alternarMenu(aberto = menu.hidden) {
 
 botaoMenu.addEventListener("click", () => alternarMenu())
 
+// Animações
+
+const faixaTransicao = document.getElementById("faixa-transicao")
+const pokedex = document.querySelector(".pokedex")
+
+const esperar = ms => new Promise(resolve => setTimeout(resolve, ms))
+
+// Faixa diagonal: troca a tela no meio, quando ela cobre o painel todo
+async function transicao(trocarTela) {
+    const fim = new Promise(resolve =>
+        faixaTransicao.addEventListener("animationend", resolve, { once: true })
+    )
+
+    faixaTransicao.classList.add("ativa")
+    await esperar(450)
+
+    faixaTransicao.style.animationPlayState = "paused"
+    await trocarTela()
+    faixaTransicao.style.animationPlayState = ""
+
+    await fim
+    faixaTransicao.classList.remove("ativa")
+}
+
+// Pokédex fecha, troca o Pokémon e abre de novo
+async function comPokedexFechada(trocar) {
+    pokedex.classList.add("animando")
+    void pokedex.offsetWidth
+    pokedex.classList.add("fechada")
+    await esperar(400)
+
+    await trocar()
+    await imgPokemon.decode().catch(() => {})
+
+    pokedex.classList.remove("fechada")
+    await esperar(400)
+    pokedex.classList.remove("animando")
+}
+
 // Jogo
 
 const telaInicio = document.getElementById("tela-inicio")
@@ -83,18 +122,22 @@ const divResultado = document.getElementById("resultado-final")
 const botaoIniciar = document.getElementById("botao-iniciar")
 
 const iniciar = async (e) => {
+    if (carregandoPokemon) return
+
     carregandoPokemon = true
 
     pontuacao = 0
     rodada = 1
     atualizarInfo()
 
-    await carregarPokemonAleatorio()
+    await transicao(async () => {
+        await carregarPokemonAleatorio()
 
-    imgPokemon.classList.add('silhueta')
-    telaInicio.hidden = true
-    divResultado.hidden = true
-    divJogo.hidden = false
+        imgPokemon.classList.add('silhueta')
+        telaInicio.hidden = true
+        divResultado.hidden = true
+        divJogo.hidden = false
+    })
 
     carregandoPokemon = false
     inputNome.focus()
@@ -149,15 +192,17 @@ const proximo = async () => {
     rodada++
 
     if (rodada > NUM_RODADAS) {
-        finalizar()
+        await transicao(finalizar)
         carregandoPokemon = false
         return
     }
 
     imgPokemon.classList.add('silhueta')
 
-    await carregarPokemonAleatorio()
-    atualizarInfo()
+    await comPokedexFechada(async () => {
+        await carregarPokemonAleatorio()
+        atualizarInfo()
+    })
 
     carregandoPokemon = false
     inputNome.focus()

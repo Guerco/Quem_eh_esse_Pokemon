@@ -8,7 +8,7 @@
     <link rel="icon" href="./img/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="./scripts/index.js" defer type="module"></script>
 </head>
@@ -61,6 +61,8 @@
 
                 <div class="pokedex">
                     <i class="led"></i>
+                    <i class="tampa tampa-cima"></i>
+                    <i class="tampa tampa-baixo"></i>
                     <div class="tela">
                         <img id="img-pokemon" class="silhueta" src="" alt="Pokémon Misterioso">
                     </div>
@@ -89,6 +91,9 @@
                 <p id="nova-melhor-pontuacao" hidden>Nova melhor pontuação! ⭐</p>
                 <button id="botao-reiniciar">Jogar novamente</button>
             </div>
+
+            <!-- Faixa das transições entre telas -->
+            <div id="faixa-transicao"></div>
         </main>
     </div>
 
