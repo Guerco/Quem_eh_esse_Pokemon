@@ -1,0 +1,391 @@
+:root {
+    --borda: #cecece;
+    --painel: #212121;
+    --azul: #1d5f86;
+    --azul-claro: #8fb8ff;
+    --pixel: "Pixelify Sans", "Courier New", monospace;
+    --chanfro: polygon(0 0, calc(100% - 4vh) 0, 100% 4vh, 100% 100%, 4vh 100%, 0 calc(100% - 4vh));
+    --aba: polygon(0 0, 45% 0, calc(45% + 8px) 8px, 100% 8px, 100% 100%, 0 100%);
+    --pokebola:
+        radial-gradient(circle, #f4f4f4 0 17%, #222 17% 30%, transparent 30%),
+        linear-gradient(#d8262f 0 44%, #222 44% 56%, #f4f4f4 56%);
+}
+
+* { margin: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    font-family: var(--pixel);
+    color: #fff;
+    background-image: url("./img/bg.png");
+    background-repeat: repeat;
+    background-position: center;
+}
+
+/* ---------- Header ---------- */
+header {
+    position: relative;
+    z-index: 6;
+    height: 7vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to top, #7b8c9c 0%, #181818 25%, #181818 100%);
+    box-shadow: 0 10px 25px 5px rgba(0, 0, 0, 0.8);
+}
+
+header img { position: relative; top: 2px; left: 16px; }
+
+/* Botões e cartões no estilo do menu do jogo */
+.botao-ui {
+    --cor: var(--borda);
+    position: relative;
+    isolation: isolate;
+    clip-path: var(--aba);
+    background: var(--cor);
+    color: #fff;
+    font-family: var(--pixel);
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+}
+.botao-ui::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    clip-path: var(--aba);
+    background: linear-gradient(115deg, #212121 60%, #444 60%);
+    z-index: -1;
+}
+.botao-ui:hover, .botao-ui:focus-visible { --cor: var(--azul-claro); outline: 0; }
+.botao-ui:hover::before { background: linear-gradient(115deg, #2b7aa6 60%, var(--azul) 60%); }
+
+#botao-menu {
+    position: relative;
+    right: 18px;
+    top: 2px;
+    padding: 0 1vh;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 4.2vh;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+#botao-menu:hover, #botao-menu.aberto, #botao-menu:focus-visible { color: var(--azul-claro); outline: 0; }
+
+/* Escurece o fundo quando o menu está aberto */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    background: rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+body.menu-aberto::after { opacity: 1; }
+
+/* ---------- Menu (faixa sobreposta) ---------- */
+nav {
+    position: fixed;
+    top: 7vh;
+    left: 0;
+    width: 100%;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 3vw;
+    padding: 1.4vh 3vw;
+    background: linear-gradient(to bottom, #2a2a2a, #121212);
+    border-bottom: 2px solid var(--borda);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+}
+nav p { color: var(--azul-claro); font-size: 2.2vh; }
+nav ul { list-style: none; padding: 0; }
+#modo-jogo { display: flex; align-items: center; gap: 2vw; font-size: 2.2vh; }
+#modo-jogo > li { display: flex; align-items: center; gap: 1vw; }
+#modo-jogo > li > ul { display: flex; gap: 0.6vw; }
+#modo-jogo a { display: block; padding: 0.7vh 1.2vw; min-width: 3.6vh; text-align: center; font-size: 2.2vh; }
+
+/* ---------- Painel principal ---------- */
+.main-sombra {
+    position: fixed;
+    width: 75vw;
+    height: 74vh;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 5px 15px #000);
+    z-index: 1;
+}
+
+main {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100%;
+    background-color: var(--borda);
+    clip-path: var(--chanfro);
+}
+main::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background:
+        repeating-linear-gradient(8deg, rgba(0,0,0,.25) 0 2px, transparent 2px 24px),
+        repeating-linear-gradient(98deg, rgba(0,0,0,.25) 0 2px, transparent 2px 24px),
+        var(--painel);
+    clip-path: var(--chanfro);
+    z-index: -1;
+}
+
+/* ---------- Tela de jogo ---------- */
+#jogo {
+    height: 100%;
+    padding: 3.5vh 3.5vw;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: "dex titulo" "dex info" "dex resp" "dex prox";
+    column-gap: 4vw;
+    row-gap: 3vh;
+    align-content: center;
+}
+
+#titulo-jogo {
+    grid-area: titulo;
+    font-size: 4vh;
+    font-weight: 600;
+    text-shadow: 0.3vh 0.3vh 0 #000;
+    padding-bottom: 1.2vh;
+    border-bottom: 0.4vh solid var(--borda);
+}
+
+/* Pokédex (objeto) com a silhueta na tela */
+.pokedex {
+    grid-area: dex;
+    align-self: center;
+    position: relative;
+    overflow: hidden;
+    width: 34vh;
+    height: 56vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(160deg, #e0384a, #b01c2e);
+    border: 0.5vh solid #7d1220;
+    border-radius: 4vh;
+    box-shadow: inset 0 0 0 0.5vh rgba(255,255,255,.25), 0 1vh 2vh rgba(0,0,0,.6);
+}
+.pokedex::before {
+    content: "";
+    position: absolute;
+    width: 44vh;
+    height: 44vh;
+    border-radius: 50%;
+    background: #0d0d0d;
+    box-shadow: inset 0 0 0 1.2vh #1c1c1c;
+}
+.pokedex .led {
+    position: absolute;
+    top: 2.2vh;
+    left: 2.5vh;
+    width: 1.6vh;
+    height: 1.6vh;
+    border-radius: 50%;
+    background: #ffd23f;
+    box-shadow: 2.6vh 0 0 #5ee07a, 5.2vh 0 0 #5ac8ff;
+}
+.tela {
+    position: relative;
+    width: 100%;
+    height: 34vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(160deg, #eaf9ff, #8fcce6);
+    border-top: 0.7vh solid #cfd6da;
+    border-bottom: 0.7vh solid #cfd6da;
+    box-shadow: inset 0 0 3vh rgba(60, 140, 180, .6);
+}
+.tela::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.18) 0 2px, transparent 2px 5px);
+    pointer-events: none;
+}
+
+/* Silhueta */
+#img-pokemon {
+    width: 28vh;
+    image-rendering: pixelated;
+    filter: brightness(1);
+    transition: filter 0.3s ease;
+}
+#img-pokemon.silhueta {
+    filter: brightness(0);
+    transition-duration: 0.1s;
+}
+
+/* Rodada e pontuação */
+#info-jogo { grid-area: info; display: flex; gap: 2vw; }
+#info-jogo p, #resultado-final p.botao-ui {
+    --ic: #1fa3ff;
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+    padding: 1.6vh 2.4vw 1.6vh 1.6vw;
+    font-size: 2.4vh;
+}
+#info-jogo p + p, #resultado-final p.botao-ui + p.botao-ui { --ic: #f3c623; }
+.icone { color: var(--ic); font-size: 3.4vh; text-shadow: 0 0 1vh var(--ic); }
+.info-numerica {
+    display: inline-block;
+    min-width: 4.4vh;
+    padding: 0.2vh 0.8vh;
+    text-align: center;
+    background: #111;
+    border: 2px solid #5a5a5a;
+    color: #ffe36b;
+}
+
+/* Campo de nome e botão "Jogar novamente" (caixa de nome do Pokémon) */
+#form-resposta { grid-area: resp; }
+#form-resposta fieldset, #botao-reiniciar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.4vh;
+    height: 9vh;
+    padding: 0 1.4vh;
+    border: 0.5vh solid #6b6b6b;
+    border-radius: 1vh 0 1vh 1vh;
+    background:
+        linear-gradient(165deg, transparent 72%, #8c8c8c 72%),
+        #d9d9d1;
+}
+.bola, #botao-verificar, #botao-reiniciar::before, #botao-iniciar::before {
+    content: "";
+    flex: none;
+    width: 5vh;
+    height: 5vh;
+    border-radius: 50%;
+    border: 0.45vh solid #222;
+    background: var(--pokebola);
+}
+#botao-verificar {
+    width: 6.4vh;
+    height: 6.4vh;
+    font-size: 0;
+    color: transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+#botao-verificar:hover, #botao-verificar:focus-visible { transform: rotate(25deg) scale(1.1); outline: 0; }
+#nome-pokemon {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: var(--pixel);
+    font-size: 3.4vh;
+    text-transform: uppercase;
+    color: #3a3a3a;
+}
+#nome-pokemon::placeholder { color: #8a8a82; font-size: 2.4vh; }
+
+/* Próximo */
+#form-proximo {
+    grid-area: prox;
+    display: flex;
+    align-items: center;
+    gap: 2vw;
+    font-size: 2.6vh;
+}
+#botao-proximo { padding: 1.2vh 2.4vw; font-size: 2.6vh; }
+/* Escondido, mantém a altura reservada para o layout não pular */
+#form-proximo[hidden] { display: flex !important; visibility: hidden; }
+
+/* ---------- Tela final ---------- */
+#resultado-final {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.4vh;
+}
+#resultado-final h2 { font-size: 5vh; text-shadow: 0.3vh 0.3vh 0 #000; margin-bottom: 1vh; }
+#nova-melhor-pontuacao { font-size: 2.8vh; color: #ffe36b; text-shadow: 0.3vh 0.3vh 0 #000; }
+#botao-reiniciar {
+    width: 40%;
+    margin-top: 1.5vh;
+    font-family: var(--pixel);
+    font-size: 3.4vh;
+    text-transform: uppercase;
+    color: #3a3a3a;
+    cursor: pointer;
+}
+#botao-reiniciar::before { width: 6vh; height: 6vh; transition: transform 0.15s ease; }
+#botao-reiniciar:hover::before, #botao-reiniciar:focus-visible::before { transform: rotate(25deg) scale(1.1); }
+#botao-reiniciar:focus-visible { outline: 0; }
+
+/* ---------- Tela inicial ---------- */
+#tela-inicio {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+#botao-iniciar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3vh;
+    width: 62%;
+    height: 22vh;
+    border: 0.8vh solid #2a2430;
+    border-radius: 2vh;
+    background: #9a4f4f;
+    box-shadow:
+        inset 0 0 0 1.6vh #c93d3d,
+        inset 0 2vh 0 0 #ec8e8e,
+        0 1vh 0 #2a2430,
+        0 2vh 3vh rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-family: var(--pixel);
+    font-size: 8vh;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-shadow: 0.5vh 0.5vh 0 #5b2a2a;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.15s ease;
+}
+#botao-iniciar::before { width: 11vh; height: 11vh; border-width: 0.7vh; }
+#botao-iniciar:hover, #botao-iniciar:focus-visible { filter: brightness(1.15); outline: 0; }
+#botao-iniciar:hover::before { animation: balancar 0.5s ease-in-out infinite alternate; }
+#botao-iniciar:active { transform: translateY(0.8vh); }
+
+@keyframes balancar {
+    from { transform: rotate(-18deg); }
+    to { transform: rotate(18deg); }
+}
+
+/* ---------- Rodapé ---------- */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 7vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to top, #000 0%, #000 40%, #636363 100%);
+    color: #8b8b8b;
+    box-shadow: 0 -5px 12px rgba(0, 0, 0, 0.7);
+}

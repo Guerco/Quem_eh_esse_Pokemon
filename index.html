@@ -6,109 +6,95 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quem é esse Pokémon?</title>
     <link rel="icon" href="./img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <script src="./scripts/index.js" defer type="module"></script>
-    <style>
-        #img-pokemon {
-            filter: brightness(1);
-            transition: filter 0.3s ease;
-        }
-
-        #img-pokemon.silhueta {
-            filter: brightness(0);
-            transition-duration: 0.1s;
-        }
-
-        .info-numerica {
-            display: inline-block;
-            border: 1px solid #999;
-            border-radius: 4px;
-            padding: 2px 6px;
-            min-width: 25px;
-            text-align: center;
-        }
-
-        #modo-jogo > li > ul {
-            display: flex;
-            flex-direction: row;
-            gap: 12px;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-    </style>
 </head>
 
 <body>
-    <!-- <h1>Quem é esse Pokémon?</h1> -->
-    <img src="./img/logo.png" alt="Quem é esse Pokémon?" width="400px"> <br>
-    
-    <nav>
+    <header>
+        <img src="./img/logo.png" alt="Quem é esse Pokémon?" height="45px">
+        <button id="botao-menu" type="button">☰</button>
+    </header>
+
+    <nav hidden>
         <p>Selecione o modo</p>
 
         <ul id="modo-jogo">
             <li>
-                <a href="#" data-filtro-tipo="todos">Todos</a>
+                <a class="botao-ui" href="#" data-filtro-tipo="todos">Todos</a>
             </li>
             <li>
                 Geração
                 <ul>
-                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="1">1</a></li>
-                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="2">2</a></li>
-                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="3">3</a></li>
-                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="4">4</a></li>
-                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="5">5</a></li>
-                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="6">6</a></li>
-                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="7">7</a></li>
-                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="8">8</a></li>
-                    <li><a href="#" data-filtro-tipo="geracao" data-filtro-valor="9">9</a></li>
+                    <li><a class="botao-ui" href="#" data-filtro-tipo="geracao" data-filtro-valor="1">1</a></li>
+                    <li><a class="botao-ui" href="#" data-filtro-tipo="geracao" data-filtro-valor="2">2</a></li>
+                    <li><a class="botao-ui" href="#" data-filtro-tipo="geracao" data-filtro-valor="3">3</a></li>
+                    <li><a class="botao-ui" href="#" data-filtro-tipo="geracao" data-filtro-valor="4">4</a></li>
+                    <li><a class="botao-ui" href="#" data-filtro-tipo="geracao" data-filtro-valor="5">5</a></li>
+                    <li><a class="botao-ui" href="#" data-filtro-tipo="geracao" data-filtro-valor="6">6</a></li>
+                    <li><a class="botao-ui" href="#" data-filtro-tipo="geracao" data-filtro-valor="7">7</a></li>
+                    <li><a class="botao-ui" href="#" data-filtro-tipo="geracao" data-filtro-valor="8">8</a></li>
+                    <li><a class="botao-ui" href="#" data-filtro-tipo="geracao" data-filtro-valor="9">9</a></li>
                 </ul>
             </li>
         </ul>
-        </nav>
+    </nav>
 
-    <button id="botao-iniciar" hidden>Iniciar</button>
+    <div class="main-sombra">
+        <main>
+            <!-- Tela inicial -->
+            <div id="tela-inicio">
+                <button id="botao-iniciar">Iniciar</button>
+            </div>
 
+            <!-- Tela de jogo -->
+            <div id="jogo" hidden>
+                <h2 id="titulo-jogo">Adivinhe o Pokémon</h2>
 
-    <div id="jogo" hidden>
-        <h2 id="titulo-jogo">Adivinhe o Pokémon</h2>
-        <section id="info-jogo">
-            <p>Rodada <output id="info-rodada" class="info-numerica">1</output> de <output id="total-rodadas">5</output></p>
-            <p>Pontuação: <output id="info-pontuacao" class="info-numerica">0</output></p>
-        </section>
+                <section id="info-jogo">
+                    <p class="botao-ui"><span class="icone">◎</span> Rodada <output id="info-rodada" class="info-numerica">1</output> de <output id="total-rodadas" class="info-numerica">5</output></p>
+                    <p class="botao-ui"><span class="icone">★</span> Pontuação <output id="info-pontuacao" class="info-numerica">0</output></p>
+                </section>
 
-        <img id="img-pokemon" class="silhueta" src="" alt="Pokémon Misterioso" width="300px">
+                <div class="pokedex">
+                    <i class="led"></i>
+                    <div class="tela">
+                        <img id="img-pokemon" class="silhueta" src="" alt="Pokémon Misterioso">
+                    </div>
+                </div>
 
-        <form id="form-resposta">
-            <fieldset>
-                <input 
-                    id="nome-pokemon" 
-                    type="text" 
-                    list="datalist-nomes" 
-                    autocomplete="off" 
-                    placeholder="Essa silhueta é de que Pokémon?"
-                >
-                <datalist id="datalist-nomes"></datalist>
-                <button 
-                    id="botao-verificar" 
-                    type="submit"
-                >OK</button>
-            </fieldset>
-        </form>
-        <form id="form-proximo" hidden>
-            <output id="resultado"></output>
-            <button 
-                id="botao-proximo" 
-                type="submit"
-            >⏭</button>
-        </form>
+                <form id="form-resposta">
+                    <fieldset>
+                        <span class="bola"></span>
+                        <input id="nome-pokemon" type="text" list="datalist-nomes" autocomplete="off" placeholder="Que Pokémon é esse?">
+                        <datalist id="datalist-nomes"></datalist>
+                        <button id="botao-verificar" type="submit">OK</button>
+                    </fieldset>
+                </form>
+
+                <form id="form-proximo" hidden>
+                    <output id="resultado"></output>
+                    <button id="botao-proximo" class="botao-ui" type="submit">⏭</button>
+                </form>
+            </div>
+
+            <!-- Tela final -->
+            <div id="resultado-final" hidden>
+                <h2>Fim de Jogo</h2>
+                <p class="botao-ui"><span class="icone">★</span> Pontuação final <output id="info-pontuacao-final" class="info-numerica">0</output> de <output id="info-pontuacao-maxima" class="info-numerica">0</output></p>
+                <p class="botao-ui"><span class="icone">♛</span> Melhor pontuação do modo <output id="info-melhor-pontuacao" class="info-numerica">0</output></p>
+                <p id="nova-melhor-pontuacao" hidden>Nova melhor pontuação! ⭐</p>
+                <button id="botao-reiniciar">Jogar novamente</button>
+            </div>
+        </main>
     </div>
-    <div id="resultado-final" hidden>
-        <h2>Fim de Jogo</h2>
-        <p>Pontuação Final: <output id="info-pontuacao-final" class="info-numerica">0</output> de <output id="info-pontuacao-maxima">0</output> </p>
-        <p>Sua melhor pontuação no modo: <output id="info-melhor-pontuacao" class="info-numerica">0</output></p>
-        <p id="nova-melhor-pontuacao" hidden>Nova melhor pontuação! ⭐</p>
-        <button id="botao-reiniciar">Jogar Novamente</button>
-    </div>
+
+    <footer>
+        Gabriel Guerço - 2026
+    </footer>
 </body>
 
 </html>

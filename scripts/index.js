@@ -62,8 +62,22 @@ function atualizarResultadoFinal() {
     localStorage.setItem(chavePontuacao, melhorPontuacao)
 }
 
+// Menu
+
+const botaoMenu = document.getElementById("botao-menu")
+const menu = document.querySelector("nav")
+
+function alternarMenu(aberto = menu.hidden) {
+    menu.hidden = !aberto
+    botaoMenu.classList.toggle("aberto", aberto)
+    document.body.classList.toggle("menu-aberto", aberto)
+}
+
+botaoMenu.addEventListener("click", () => alternarMenu())
+
 // Jogo
 
+const telaInicio = document.getElementById("tela-inicio")
 const divJogo = document.getElementById("jogo")
 const divResultado = document.getElementById("resultado-final")
 const botaoIniciar = document.getElementById("botao-iniciar")
@@ -78,7 +92,7 @@ const iniciar = async (e) => {
     await carregarPokemonAleatorio()
 
     imgPokemon.classList.add('silhueta')
-    botaoIniciar.hidden = true
+    telaInicio.hidden = true
     divResultado.hidden = true
     divJogo.hidden = false
 
@@ -184,7 +198,7 @@ const tituloJogo = document.getElementById("titulo-jogo")
 
 function selecionarModoJogo (e) {
     divJogo.hidden = true
-    botaoIniciar.hidden = true
+    telaInicio.hidden = true
     divResultado.hidden = true
     formResposta.querySelector('fieldset').disabled = false
     formProximo.hidden = true
@@ -192,6 +206,8 @@ function selecionarModoJogo (e) {
     const alvo = e.target
     
     if (alvo.tagName == 'A') {
+        e.preventDefault()
+
         const tipoFiltro = alvo.dataset.filtroTipo
 
         if (tipoFiltro !== 'todos') {
@@ -207,10 +223,12 @@ function selecionarModoJogo (e) {
             tituloJogo.innerText = 'Adivinhe o Pokémon'
             filtro = null
         }
+
+        alternarMenu(false)
     }
 
     // console.log(filtro)
 
-    botaoIniciar.hidden = false
+    telaInicio.hidden = false
 }
 listaModoJogo.addEventListener("click", selecionarModoJogo)
