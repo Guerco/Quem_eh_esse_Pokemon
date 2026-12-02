@@ -688,3 +688,18 @@ footer {
     #resultado-final { gap: 1.4vh; }
     #botao-reiniciar { height: 7vh; }
 }
+
+/* ---------- Botão Iniciar alto no celular (texto em cima, pokébola embaixo) ---------- */
+@media (max-aspect-ratio: 1/1) {
+    #botao-iniciar {
+        flex-direction: column;
+        width: 90%;
+        height: 64vh;
+        gap: 5vh;
+        font-size: min(11vw, 9vh);
+    }
+    #botao-iniciar::before { width: min(22vw, 18vh); height: min(22vw, 18vh); }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) {
+    #botao-iniciar { height: 68vh; gap: 3vh; }
+}
